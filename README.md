@@ -41,6 +41,9 @@ Retriever + Gemini 2.5 Flash
             ↓
       SCM Assistant
 ```
+<img width="1467" height="910" alt="image" src="https://github.com/user-attachments/assets/f833945c-d6db-4805-b427-e70da4d5deca" />
+<img width="1648" height="578" alt="image" src="https://github.com/user-attachments/assets/b057b450-54b7-482b-b59c-e8ea00c8032f" />
+
 
 ---
 
