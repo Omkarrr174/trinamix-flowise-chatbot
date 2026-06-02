@@ -44,14 +44,16 @@ Retriever + Gemini 2.5 Flash
 
 ---
 
-# ChatFlow
+
+# ChatFlow :
 <img width="1467" height="910" alt="image" src="https://github.com/user-attachments/assets/f833945c-d6db-4805-b427-e70da4d5deca" />
 
-# Document Store Files
+# Document Store Files :
 <img width="1648" height="578" alt="image" src="https://github.com/user-attachments/assets/b057b450-54b7-482b-b59c-e8ea00c8032f" />
 
-# Document Store Configurations
+# Document Store Configurations :
 <img width="1598" height="911" alt="image" src="https://github.com/user-attachments/assets/d8c3dd5a-192b-4af6-abe1-0d2cf8b29040" />
+
 
 ---
 
