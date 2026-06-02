@@ -253,12 +253,15 @@ Proposed Architecture:
 
 PDF Policy
 → RAG Retriever
+
 CSV Dataset
 → SQL Agent / DataFrame Agent
+
 Combined Output
 → Gemini 2.5 Flash
 
 This approach would allow:
+
 Accurate policy retrieval from PDF documents.
 Full-dataset aggregation across all purchase orders.
 Reliable supplier qualification analysis.
