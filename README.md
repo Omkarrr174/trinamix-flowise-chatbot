@@ -3,7 +3,7 @@
 ## Public Chatbot URL
 
 ```text
-https://cloud.flowiseai.com/canvas/f6dac3c6-9560-4c82-9cf3-30605fc9b272
+https://cloud.flowiseai.com/chatbot/f6dac3c6-9560-4c82-9cf3-30605fc9b272
 ```
 
 ---
@@ -20,7 +20,7 @@ SCM Assistant is a Retrieval-Augmented Generation (RAG) chatbot built using Flow
 | ---------------- | ------------------------------------ |
 | Framework        | Flowise Cloud                        |
 | LLM              | Gemini 2.5 Flash                     |
-| Embedding Model  | Gemini Embedding 001                 |
+| Embedding Model  | HuggingFace Embeddings               |
 | Vector Database  | Pinecone                             |
 | Retrieval Method | RAG (Retrieval-Augmented Generation) |
 | Data Sources     | CSV + PDF                            |
@@ -80,6 +80,21 @@ Retriever + Gemini 2.5 Flash
 * Increased number of chunks
 
 ---
+Retrieval Configuration Analysis
+
+K = 20
+The retriever returns the 20 most relevant chunks from the vector database.
+
+Observations
+
+Policy-related questions were answered accurately because the required information existed within a few policy chunks. However, analytical questions requiring visibility across many suppliers were often incomplete.
+
+K = 100
+The retriever returns the 100 most relevant chunks.
+
+Observations
+
+The chatbot retrieved significantly more supplier records and generated more detailed responses. However, aggregation-based questions still produced different results from the expected answers because calculations were performed only on retrieved chunks rather than the complete dataset.
 
 # Validation Results
 
@@ -103,7 +118,8 @@ Retriever + Gemini 2.5 Flash
 
 ### Status
 
-❌ Partial Match
+The policy retrieval component worked correctly and disruption-response logic was applied appropriately. However, only a subset of affected suppliers was retrieved, preventing generation of the complete supplier list.
+Result Quality: Good policy understanding with incomplete dataset coverage.
 
 ---
 
@@ -152,7 +168,8 @@ Retriever + Gemini 2.5 Flash
 
 ### Status
 
-❌ Not Matched
+The model performed spend aggregation correctly using available records. However, the calculation was executed on retrieved samples rather than the complete dataset. This caused the regional totals to differ significantly from the expected values.
+Result Quality: Correct calculation methodology with incomplete source data.
 
 ---
 
@@ -170,11 +187,11 @@ Retriever + Gemini 2.5 Flash
 
 ### Retrieved
 
-* No suppliers identified from retrieved context
+* The chatbot correctly explained the policy restriction but failed to identify all qualifying suppliers.
 
 ### Status
 
-❌ Not Matched
+❌ Partially Matched
 
 ---
 
@@ -202,16 +219,21 @@ Retriever + Gemini 2.5 Flash
 
 # Analysis
 
-The chatbot successfully retrieves policy information and supplier-specific records from the uploaded documents. However, several evaluation questions require aggregation across all 2,000 purchase orders and 116 suppliers.
+RAG is highly effective when questions require retrieval of specific information from documents.
+Examples:
+What is the Tier-2 defect threshold?
+What response level applies to active disruptions?
+In these cases the answer already exists in the document. The retriever only needs to locate the relevant chunk. No complex calculations are required.
 
-Examples include:
 
-* Highest regional spend
-* Supplier qualification counts
-* Watch list identification
-* Average defect rate calculations
+RAG is less effective when questions require analysis across an entire dataset.
+Examples:
+Which region has the highest total spend?
+Which product category has the highest average defect rate?
 
-Traditional RAG retrieves only a subset of the most relevant chunks and therefore may not have visibility into the complete dataset during response generation.
+These questions require SUM operations, GROUP BY operations. Traditional RAG retrieves only the most relevant chunks and therefore may not have visibility into the entire dataset during response generation.
+
+
 
 ---
 
@@ -219,11 +241,20 @@ Traditional RAG retrieves only a subset of the most relevant chunks and therefor
 
 ## Integrate a DataFrame / SQL Agent
 
-Instead of relying solely on RAG retrieval, a DataFrame Agent or SQL Agent can be integrated to perform analytical operations across the complete dataset.
+* A hybrid architecture combining RAG and structured analytics would significantly improve performance.
 
-Benefits:
+Proposed Architecture:
 
-* Full dataset visibility
-* Accurate aggregations
-* Better counting and ranking operations
-* Improved supplier analytics
+PDF Policy
+→ RAG Retriever
+CSV Dataset
+→ SQL Agent / DataFrame Agent
+Combined Output
+→ Gemini 2.5 Flash
+
+This approach would allow:
+Accurate policy retrieval from PDF documents.
+Full-dataset aggregation across all purchase orders.
+Reliable supplier qualification analysis.
+Correct regional spend calculations.
+Improved scalability for large enterprise datasets.
