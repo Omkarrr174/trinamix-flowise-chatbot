@@ -41,6 +41,8 @@ Retriever + Gemini 2.5 Flash
             ↓
       SCM Assistant
 ```
+
+
 # ChatFlow
 <img width="1467" height="910" alt="image" src="https://github.com/user-attachments/assets/f833945c-d6db-4805-b427-e70da4d5deca" />
 
