@@ -220,18 +220,18 @@ Result Quality: Correct calculation methodology with incomplete source data.
 # Analysis
 
 RAG is highly effective when questions require retrieval of specific information from documents.
-Examples:
-What is the Tier-2 defect threshold?
-What response level applies to active disruptions?
-In these cases the answer already exists in the document. The retriever only needs to locate the relevant chunk. No complex calculations are required.
+*Examples:
+*What is the Tier-2 defect threshold?
+*What response level applies to active disruptions?
+*In these cases the answer already exists in the document. The retriever only needs to locate the relevant chunk. No complex calculations are required.
 
 
 RAG is less effective when questions require analysis across an entire dataset.
-Examples:
-Which region has the highest total spend?
-Which product category has the highest average defect rate?
+*Examples:
+*Which region has the highest total spend?
+*Which product category has the highest average defect rate?
 
-These questions require SUM operations, GROUP BY operations. Traditional RAG retrieves only the most relevant chunks and therefore may not have visibility into the entire dataset during response generation.
+*These questions require SUM operations, GROUP BY operations. Traditional RAG retrieves only the most relevant chunks and therefore may not have visibility into the entire dataset during response generation.
 
 
 
