@@ -96,6 +96,8 @@ Observations
 
 The chatbot retrieved significantly more supplier records and generated more detailed responses. However, aggregation-based questions still produced different results from the expected answers because calculations were performed only on retrieved chunks rather than the complete dataset.
 
+---
+
 # Validation Results
 
 ## Question 1
